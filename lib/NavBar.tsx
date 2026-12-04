@@ -13,18 +13,19 @@ export default function NavBar({ lang }: { lang: Lang }) {
         { title: d.about, link: `/${lang}/best`, key: 1 },
         { title: d.events, link: `/${lang}/events`, key: 2 },
     ];
-    const pathname0 = usePathname();
+    const pathname = usePathname();
     const otherLang: Lang = lang === "de" ? "en" : "de";
-    const switchHref = pathname0.replace(new RegExp(`^/${lang}(?=/|$)`), `/${otherLang}`);
+    const switchHref = pathname.replace(new RegExp(`^/${lang}(?=/|$)`), `/${otherLang}`);
 
-    const [menuShown, setMenuShown] = useState(false);
+    // The menu counts as open only on the page it was opened on, so navigating closes it.
+    const [openAt, setOpenAt] = useState<string | null>(null);
     const menuRef = useRef<HTMLUListElement>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
-    const pathname = usePathname();
+    const menuShown = openAt === pathname;
 
     const baseAnimationDuration = 100;
 
-    const toggleMenu = () => setMenuShown(prev => !prev);
+    const toggleMenu = () => setOpenAt(prev => (prev === pathname ? null : pathname));
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -34,16 +35,12 @@ export default function NavBar({ lang }: { lang: Lang }) {
                 menuButtonRef.current &&
                 !menuButtonRef.current.contains(event.target as Node)
             ) {
-                setMenuShown(false);
+                setOpenAt(null);
             }
         };
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
-
-    useEffect(() => {
-        setMenuShown(false);
-    }, [pathname]);
 
     const [maxHeight, setMaxHeight] = useState(0);
     useEffect(() => {
@@ -108,7 +105,7 @@ export default function NavBar({ lang }: { lang: Lang }) {
                             <Link
                                 href={link.link}
                                 className="btn h-12 w-full btn-ghost"
-                                onClick={() => setMenuShown(false)}
+                                onClick={() => setOpenAt(null)}
                             >
                                 {link.title}
                             </Link>

@@ -10,7 +10,7 @@ function preferred(req: NextRequest): Lang {
     return defaultLocale;
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
     const { pathname } = req.nextUrl;
     if (locales.some(l => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
     const url = req.nextUrl.clone();

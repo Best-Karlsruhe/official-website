@@ -77,3 +77,9 @@ export function instagramCaption(e: Event, l: Lang = "de"): string {
         HASHTAGS,
     ].filter((line, i, a) => !(line === "" && a[i - 1] === "")).join("\n");
 }
+
+export function cardUrl(e: Pick<Event, "slug" | "title" | "date" | "location">, lang: Lang) {
+    // t/d/l let the card render before the redeploy that publishes the event (admin only)
+    const q = new URLSearchParams({ lang, tde: e.title.de, ten: e.title.en, d: e.date, l: e.location });
+    return `/api/card/${e.slug}?${q}`;
+}

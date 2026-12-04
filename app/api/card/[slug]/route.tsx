@@ -1,12 +1,23 @@
 import { ImageResponse } from "next/og";
 import { findEvent, formatDate, formatTime } from "@/lib/events";
+import { isAdmin } from "@/lib/auth";
+import type { Event } from "@/data/events";
 
 // 1080x1350 Instagram portrait card: /api/card/<slug>?lang=de
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
-    const e = findEvent(slug);
+    const q = new URL(req.url).searchParams;
+    let e: Event | undefined = findEvent(slug);
+    // Right after adding an event (before the redeploy publishes it) the admin may render it from the URL.
+    if (!e && q.get("ten") && q.get("d") && (await isAdmin())) {
+        e = {
+            slug, date: q.get("d")!, location: q.get("l") ?? "",
+            title: { de: q.get("tde") || q.get("ten")!, en: q.get("ten")! },
+            description: { de: "", en: "" },
+        };
+    }
     if (!e) return new Response("Not found", { status: 404 });
-    const lang = new URL(req.url).searchParams.get("lang") === "en" ? "en" : "de";
+    const lang = q.get("lang") === "en" ? "en" : "de";
 
     return new ImageResponse(
         (

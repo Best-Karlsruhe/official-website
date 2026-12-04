@@ -1,6 +1,5 @@
-// Single source of truth for all events.
-// Add an event here -> it shows up on the website and on /announce,
-// where WhatsApp text, Instagram caption and an image card are generated.
+// Event shape. The data lives in data/events.json, which the /admin page edits
+// (via a bot commit); you can also edit the JSON file by hand on GitHub.
 type Bilingual = { de: string; en: string };
 
 export type Event = {
@@ -17,17 +16,5 @@ export type Event = {
 
 export type TemplateKey = "default" | "social" | "workshop";
 
-export const events: Event[] = [
-    {
-        slug: "example-gamenight",
-        title: { de: "Spieleabend (Beispiel)", en: "Game Night (example)" },
-        date: "2026-12-18T19:00",
-        location: "TBA",
-        description: {
-            de: "Brettspiele und Snacks. Ersetze dieses Beispiel durch ein echtes Event.",
-            en: "Board games and snacks. Replace this example with a real event.",
-        },
-        template: "social",
-        draft: true,
-    },
-];
+import json from "./events.json";
+export const events = json as Event[];

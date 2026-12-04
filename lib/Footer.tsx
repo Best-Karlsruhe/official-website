@@ -5,13 +5,13 @@ import { getDict, type Lang } from "@/lib/i18n";
 export default function Footer({ lang }: { lang: Lang }) {
     const d = getDict(lang);
     return (
-        <footer className="bg-base-300 mt-24 py-10 px-10">
+        <footer className="bg-base-300 mt-16 sm:mt-24 py-10 px-5 sm:px-10">
             <div className="max-w-[150ch] mx-auto flex flex-col sm:flex-row justify-between gap-6">
                 <div>
                     <p className="font-bold text-lg">OG BEST Karlsruhe</p>
                     <p className="text-sm opacity-70">{d.footer.tagline}</p>
                 </div>
-                <ul className="flex gap-6 text-sm">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     <li><Link className="link link-hover" href={`/${lang}/best`}>{d.nav.about}</Link></li>
                     <li><Link className="link link-hover" href={`/${lang}/events`}>{d.nav.events}</Link></li>
                     <li><Link className="link link-hover" href={`/${lang}/contact`}>{d.nav.contact}</Link></li>

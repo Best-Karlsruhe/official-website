@@ -76,8 +76,8 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
   const up = upcoming();
   const old = past();
   return (
-    <main className="px-10 pt-32 max-w-[150ch] mx-auto">
-      <h1 className="text-6xl font-bold mb-10">{d.title}</h1>
+    <main className="px-5 sm:px-10 pt-28 sm:pt-32 max-w-[150ch] mx-auto">
+      <h1 className="text-5xl sm:text-6xl font-bold mb-10">{d.title}</h1>
       <h2 className="text-3xl font-bold mb-6">{d.upcoming}</h2>
       {up.length ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

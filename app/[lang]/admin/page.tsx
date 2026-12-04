@@ -14,8 +14,8 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
     const admin = await isAdmin();
 
     return (
-        <main className="px-10 pt-32 max-w-[150ch] mx-auto">
-            <h1 className="text-5xl font-bold mb-8">Admin</h1>
+        <main className="px-5 sm:px-10 pt-28 sm:pt-32 max-w-[150ch] mx-auto">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-8">Admin</h1>
             {!adminEnabled() ? (
                 <p>Admin is not configured (set <code>ADMIN_PASSWORD</code> and <code>SESSION_SECRET</code>).</p>
             ) : !admin ? (

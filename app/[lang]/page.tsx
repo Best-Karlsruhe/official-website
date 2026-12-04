@@ -10,10 +10,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
     <div>
       <section className="relative h-[100dvh] w-full">
         <div className="absolute inset-0 bg-[linear-gradient(257deg,hsla(170,50%,92%,0.5)_-32.4%,rgba(0,150,130,0.28)_23.87%,rgba(27,122,153,0.30)_62%,rgba(0,121,111,0.30)_103.64%)]" />
-        <div className="relative px-10 w-full h-full flex flex-col items-center justify-center">
+        <div className="relative px-5 sm:px-10 w-full h-full flex flex-col items-center justify-center">
           <div className="flex flex-col gap-8 w-full max-w-[150ch]">
-            <Image src="/best_ka_logo_transparent.webp" alt="BEST Karlsruhe logo" width={160} height={160} priority className="w-28 h-auto" />
-            <h1 className="2xl:text-8xl text-6xl font-bold">OG BEST Karlsruhe</h1>
+            <Image src="/best_ka_logo_hero.webp" alt="BEST Karlsruhe logo" width={435} height={245} priority className="w-40 sm:w-48 lg:w-60 h-auto" />
+            <h1 className="2xl:text-8xl text-5xl sm:text-6xl font-bold">OG BEST Karlsruhe</h1>
             <p className="2xl:text-4xl text-2xl max-w-[40ch]">{d.tagline}</p>
             <div className="flex gap-3 flex-wrap">
               <Link href={`/${lang}/events`} className="btn btn-primary btn-lg">{d.seeEvents}</Link>
@@ -23,18 +23,18 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <section className="px-10 mt-24">
+      <section className="px-5 sm:px-10 mt-16 sm:mt-24">
         <div className="max-w-[150ch] mx-auto">
-          <h2 className="text-4xl font-bold mb-10">{d.statsTitle}</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-10">{d.statsTitle}</h2>
           <div className="grid grid-cols-3 gap-4 text-center mb-16">
             {d.stats.map(st => (
               <div key={st.label}>
-                <p className="text-5xl md:text-7xl font-bold text-primary">{st.value}</p>
-                <p className="mt-2 text-sm md:text-xl">{st.label}</p>
+                <p className="text-4xl sm:text-5xl md:text-7xl font-bold text-primary">{st.value}</p>
+                <p className="mt-2 text-xs sm:text-sm md:text-xl">{st.label}</p>
               </div>
             ))}
           </div>
-          <h2 className="text-4xl font-bold mb-10">{d.whatWeDo}</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-10">{d.whatWeDo}</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {d.pillars.map(p => (
               <div key={p.title} className="card bg-base-300 shadow-sm">
@@ -48,7 +48,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <section className="px-10 mt-24">
+      <section className="px-5 sm:px-10 mt-16 sm:mt-24">
         <div className="max-w-[150ch] mx-auto grid gap-4 grid-cols-2 md:grid-cols-4 auto-rows-[12rem]">
           <Photo alt={d.photoGroup} label={d.photoGroup} className="col-span-2 row-span-2" />
           <Photo alt={d.photoEvent} label={d.photoEvent} />
@@ -57,8 +57,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      <section className="px-10 mt-24">
-        <div className="max-w-[150ch] mx-auto rounded-box bg-primary text-primary-content p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <section className="px-5 sm:px-10 mt-16 sm:mt-24">
+        <div className="max-w-[150ch] mx-auto rounded-box bg-primary text-primary-content p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="text-3xl font-bold">{d.joinTitle}</h2>
             <p className="mt-2">{d.joinText}</p>

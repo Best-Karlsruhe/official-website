@@ -1,23 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import Photo from "@/lib/Photo";
+import { getDict, type Lang } from "@/lib/i18n";
 
-const pillars = [
-  {
-    title: "Learn",
-    text: "Courses and workshops that go beyond the lecture hall: technical topics, soft skills and an international perspective.",
-  },
-  {
-    title: "Connect",
-    text: "Meet students from across Europe through BEST's network of local groups and international events.",
-  },
-  {
-    title: "Experience",
-    text: "Hackathons, game nights, hikes, Christmas markets and more: student life in Karlsruhe, together.",
-  },
-];
-
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
+  const d = getDict(lang).home;
   return (
     <div>
       <section className="relative h-[100dvh] w-full">
@@ -26,12 +14,10 @@ export default function Home() {
           <div className="flex flex-col gap-8 w-full max-w-[150ch]">
             <Image src="/best_ka_logo_transparent.webp" alt="BEST Karlsruhe logo" width={160} height={160} priority className="w-28 h-auto" />
             <h1 className="2xl:text-8xl text-6xl font-bold">OG BEST Karlsruhe</h1>
-            <p className="2xl:text-4xl text-2xl max-w-[40ch]">
-              A student club for technology, friendship and Europe.
-            </p>
+            <p className="2xl:text-4xl text-2xl max-w-[40ch]">{d.tagline}</p>
             <div className="flex gap-3 flex-wrap">
-              <Link href="/events" className="btn btn-primary btn-lg">See our events</Link>
-              <Link href="/best" className="btn btn-lg">What is BEST?</Link>
+              <Link href={`/${lang}/events`} className="btn btn-primary btn-lg">{d.seeEvents}</Link>
+              <Link href={`/${lang}/best`} className="btn btn-lg">{d.whatIsBest}</Link>
             </div>
           </div>
         </div>
@@ -39,9 +25,9 @@ export default function Home() {
 
       <section className="px-10 mt-24">
         <div className="max-w-[150ch] mx-auto">
-          <h2 className="text-4xl font-bold mb-10">What we do</h2>
+          <h2 className="text-4xl font-bold mb-10">{d.whatWeDo}</h2>
           <div className="grid gap-6 md:grid-cols-3">
-            {pillars.map(p => (
+            {d.pillars.map(p => (
               <div key={p.title} className="card bg-base-300 shadow-sm">
                 <div className="card-body">
                   <h3 className="card-title text-2xl">{p.title}</h3>
@@ -55,20 +41,20 @@ export default function Home() {
 
       <section className="px-10 mt-24">
         <div className="max-w-[150ch] mx-auto grid gap-4 grid-cols-2 md:grid-cols-4 auto-rows-[12rem]">
-          <Photo alt="Group photo of BEST Karlsruhe members" label="Group photo" className="col-span-2 row-span-2" />
-          <Photo alt="Members at an event" label="Event photo" />
-          <Photo alt="Members at an event" label="Event photo" />
-          <Photo alt="Members on a trip" label="Trip photo" className="col-span-2" />
+          <Photo alt={d.photoGroup} label={d.photoGroup} className="col-span-2 row-span-2" />
+          <Photo alt={d.photoEvent} label={d.photoEvent} />
+          <Photo alt={d.photoEvent} label={d.photoEvent} />
+          <Photo alt={d.photoTrip} label={d.photoTrip} className="col-span-2" />
         </div>
       </section>
 
       <section className="px-10 mt-24">
         <div className="max-w-[150ch] mx-auto rounded-box bg-primary text-primary-content p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h2 className="text-3xl font-bold">Want to join us?</h2>
-            <p className="mt-2">Everyone studying in Karlsruhe is welcome. Get in touch and come to our next meetup.</p>
+            <h2 className="text-3xl font-bold">{d.joinTitle}</h2>
+            <p className="mt-2">{d.joinText}</p>
           </div>
-          <Link href="/contact" className="btn btn-lg">Contact us</Link>
+          <Link href={`/${lang}/contact`} className="btn btn-lg">{d.contactUs}</Link>
         </div>
       </section>
     </div>

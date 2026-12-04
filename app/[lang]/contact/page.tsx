@@ -1,0 +1,21 @@
+import { getDict, type Lang } from "@/lib/i18n";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
+  return { title: `${getDict(lang).contact.title} | BEST Karlsruhe` };
+}
+
+export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
+  const d = getDict(lang).contact;
+  return (
+    <main className="px-10 pt-32 max-w-[150ch] mx-auto">
+      <h1 className="text-6xl font-bold mb-8">{d.title}</h1>
+      <p className="text-lg max-w-[70ch]">{d.text}</p>
+      {/* TODO: replace with the club's real address */}
+      <p className="mt-6 text-lg">
+        {d.email}: <span className="opacity-60">{d.tba}</span>
+      </p>
+    </main>
+  );
+}

@@ -1,6 +1,7 @@
 import { events, type Event, type TemplateKey } from "@/data/events";
+import type { Lang } from "@/lib/i18n";
 
-export type Lang = "de" | "en";
+export type { Lang };
 
 export const visibleEvents = () =>
     events.filter(e => !e.draft).sort((a, b) => a.date.localeCompare(b.date));
@@ -48,12 +49,12 @@ export function whatsappText(e: Event, l: Lang = "de"): string {
     return [
         intro[l][e.template ?? "default"],
         "",
-        `*${e.title}*`,
-        e.description,
+        `*${e.title[l]}*`,
+        e.description[l],
         "",
         `🗓 ${t.when}: ${formatDate(e, l)}, ${formatTime(e, l)}`,
         `📍 ${t.where}: ${e.location}`,
-        e.signup ? `✅ ${t.signup}: ${e.signup}` : `🔗 ${t.bring}: ${SITE}/events`,
+        e.signup ? `✅ ${t.signup}: ${e.signup}` : `🔗 ${t.bring}: ${SITE}/${l}/events`,
         "",
         t.all,
     ].join("\n");
@@ -64,8 +65,8 @@ export function instagramCaption(e: Event, l: Lang = "de"): string {
     return [
         intro[l][e.template ?? "default"],
         "",
-        `${e.title}`,
-        e.description,
+        e.title[l],
+        e.description[l],
         "",
         `🗓 ${formatDate(e, l)}, ${formatTime(e, l)}`,
         `📍 ${e.location}`,

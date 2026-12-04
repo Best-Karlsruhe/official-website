@@ -3,13 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { Lang } from "@/lib/i18n";
+import { getDict } from "@/lib/i18n";
 
-export default function NavBar() {
+export default function NavBar({ lang }: { lang: Lang }) {
+    const d = getDict(lang).nav;
     const navBarLinks = [
-        { title: "Home", link: "/", key: 0 },
-        { title: "About BEST", link: "/best", key: 1 },
-        { title: "Events", link: "/events", key: 2 },
+        { title: d.home, link: `/${lang}`, key: 0 },
+        { title: d.about, link: `/${lang}/best`, key: 1 },
+        { title: d.events, link: `/${lang}/events`, key: 2 },
     ];
+    const pathname0 = usePathname();
+    const otherLang: Lang = lang === "de" ? "en" : "de";
+    const switchHref = pathname0.replace(new RegExp(`^/${lang}(?=/|$)`), `/${otherLang}`);
 
     const [menuShown, setMenuShown] = useState(false);
     const menuRef = useRef<HTMLUListElement>(null);
@@ -61,7 +67,7 @@ export default function NavBar() {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" />
                                 </svg>
                             </button>
-                            <Link href="/" className="btn btn-ghost text-xl">OG BEST KA</Link>
+                            <Link href={`/${lang}`} className="btn btn-ghost text-xl">OG BEST KA</Link>
                         </div>
                     </div>
 
@@ -75,8 +81,9 @@ export default function NavBar() {
                         </ul>
                     </div>
 
-                    <div className="navbar-end max-w-min min-w-max">
-                        <Link href="/contact" className="btn btn-primary">Contact</Link>
+                    <div className="navbar-end max-w-min min-w-max gap-1">
+                        <Link href={switchHref} className="btn btn-ghost" hrefLang={otherLang} aria-label={otherLang === "en" ? "English" : "Deutsch"}>{otherLang.toUpperCase()}</Link>
+                        <Link href={`/${lang}/contact`} className="btn btn-primary">{d.contact}</Link>
                     </div>
                 </div>
 

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { findEvent, formatDate, formatTime } from "@/lib/events";
 
-// 1080x1350 Instagram portrait card: /events/<slug>/card?lang=de
+// 1080x1350 Instagram portrait card: /api/card/<slug>?lang=de
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const e = findEvent(slug);
@@ -19,7 +19,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
             >
                 <div style={{ display: "flex", fontSize: 44, fontWeight: 700, opacity: 0.9 }}>BEST Karlsruhe</div>
                 <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div style={{ display: "flex", fontSize: 110, fontWeight: 800, lineHeight: 1.05 }}>{e.title}</div>
+                    <div style={{ display: "flex", fontSize: 110, fontWeight: 800, lineHeight: 1.05 }}>{e.title[lang]}</div>
                     <div style={{ display: "flex", fontSize: 52, marginTop: 50 }}>{formatDate(e, lang)}</div>
                     <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{formatTime(e, lang)}</div>
                     <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{e.location}</div>

@@ -6,7 +6,10 @@
       "en": "Game Night (example)"
     },
     "date": "2026-12-18T19:00",
-    "location": "TBA",
+    "location": {
+      "de": "TBA",
+      "en": "TBA"
+    },
     "description": {
       "de": "Brettspiele und Snacks. Ersetze dieses Beispiel durch ein echtes Event.",
       "en": "Board games and snacks. Replace this example with a real event."

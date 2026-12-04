@@ -40,6 +40,8 @@ const de = {
         title: "Events", upcoming: "Kommende Events", past: "Vergangene Events",
         none: "Aktuell sind keine Events geplant. Folge uns auf Instagram oder tritt unserer WhatsApp-Community bei, um als Erste:r Bescheid zu wissen.",
         signup: "Anmelden",
+        types: { default: "Event", social: "Social", workshop: "Workshop" },
+        next: "Als Nächstes",
     },
     contact: {
         title: "Kontakt",
@@ -88,6 +90,8 @@ const en: typeof de = {
         title: "Events", upcoming: "Upcoming", past: "Past events",
         none: "No events scheduled right now. Follow us on Instagram or join our WhatsApp community to hear first.",
         signup: "Sign up",
+        types: { default: "Event", social: "Social", workshop: "Workshop" },
+        next: "Up next",
     },
     contact: {
         title: "Contact",

@@ -6,7 +6,7 @@ export type Event = {
     slug: string;            // url-safe id, e.g. "gamenight-2026-12"
     title: Bilingual;
     date: string;            // ISO local time, e.g. "2026-12-18T19:00"
-    location: string;
+    location: Bilingual;
     description: Bilingual;  // 1-2 sentences, shown on the site
     template?: TemplateKey;  // announcement flavour, default "default"
     signup?: string;         // link, if registration is needed

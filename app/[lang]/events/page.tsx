@@ -10,17 +10,63 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return { title: `${getDict(lang).events.title} | BEST Karlsruhe` };
 }
 
-function Card({ e, lang }: { e: Event; lang: Lang }) {
+const GRADIENT = "bg-linear-to-br from-[#e8541c] via-[#f2506a] to-[#f93aa6]";
+
+const ClockIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+  </svg>
+);
+const PinIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" />
+  </svg>
+);
+
+function DateBadge({ e, lang }: { e: Event; lang: Lang }) {
+  const d = new Date(e.date);
+  const locale = lang === "de" ? "de-DE" : "en-GB";
   return (
-    <div className="card bg-base-300 shadow-sm overflow-hidden">
-      <div className="h-48 p-3"><Photo src={e.image} alt={e.title[lang]} label={e.title[lang]} className="bg-base-200" /></div>
-      <div className="card-body pt-2">
-        <h3 className="card-title">{e.title[lang]}</h3>
-        <p className="text-sm opacity-70">{formatDate(e, lang)}, {formatTime(e, lang)} · {e.location}</p>
-        <p>{e.description[lang]}</p>
-        {e.signup && <a className="btn btn-primary btn-sm self-start" href={e.signup}>{getDict(lang).events.signup}</a>}
+    <div className="rounded-box bg-base-100 px-4 py-2 text-center shadow-md min-w-16">
+      <div className="text-3xl font-extrabold leading-none">{d.getDate()}</div>
+      <div className="mt-1 text-xs font-bold uppercase tracking-widest text-primary">
+        {d.toLocaleDateString(locale, { month: "short" }).replace(".", "")}
       </div>
     </div>
+  );
+}
+
+function Card({ e, lang, featured = false, isPast = false }: { e: Event; lang: Lang; featured?: boolean; isPast?: boolean }) {
+  const d = getDict(lang).events;
+  return (
+    <article
+      className={`group card bg-base-300 overflow-hidden shadow-sm transition-shadow hover:shadow-lg ${isPast ? "opacity-75" : ""} ${featured ? "lg:col-span-full lg:grid lg:grid-cols-2" : ""}`}
+    >
+      <div className={`relative ${featured ? "h-56 lg:h-full lg:min-h-80" : "h-44"}`}>
+        {e.image ? (
+          <Photo src={e.image} alt={e.title[lang]} className="rounded-none" />
+        ) : (
+          <div className={`h-full w-full ${GRADIENT}`} />
+        )}
+        <div className="absolute left-4 top-4"><DateBadge e={e} lang={lang} /></div>
+        <span className="badge badge-neutral absolute right-4 top-4 font-semibold">{d.types[e.template ?? "default"]}</span>
+      </div>
+
+      <div className={`card-body gap-4 ${featured ? "lg:p-10" : ""}`}>
+        {featured && <p className="text-sm font-bold uppercase tracking-widest text-primary">{d.next}</p>}
+        <h3 className={`font-extrabold leading-tight tracking-tight ${featured ? "text-4xl lg:text-5xl" : "text-2xl"}`}>{e.title[lang]}</h3>
+        <ul className="space-y-2 text-sm md:text-base">
+          <li className="flex items-center gap-2"><ClockIcon />{formatDate(e, lang)}, {formatTime(e, lang)}</li>
+          <li className="flex items-center gap-2"><PinIcon />{e.location[lang]}</li>
+        </ul>
+        <p className={`opacity-80 ${featured ? "text-lg" : ""}`}>{e.description[lang]}</p>
+        {e.signup && (
+          <div className="card-actions mt-auto pt-2">
+            <a className="btn btn-primary" href={e.signup}>{d.signup}</a>
+          </div>
+        )}
+      </div>
+    </article>
   );
 }
 
@@ -34,14 +80,18 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
       <h1 className="text-6xl font-bold mb-10">{d.title}</h1>
       <h2 className="text-3xl font-bold mb-6">{d.upcoming}</h2>
       {up.length ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{up.map(e => <Card key={e.slug} e={e} lang={lang} />)}</div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {up.map((e, i) => <Card key={e.slug} e={e} lang={lang} featured={i === 0} />)}
+        </div>
       ) : (
         <p className="opacity-70">{d.none}</p>
       )}
       {old.length > 0 && (
         <>
           <h2 className="text-3xl font-bold mt-16 mb-6">{d.past}</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{old.map(e => <Card key={e.slug} e={e} lang={lang} />)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {old.map(e => <Card key={e.slug} e={e} lang={lang} isPast />)}
+          </div>
         </>
       )}
     </main>

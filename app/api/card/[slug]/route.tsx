@@ -8,10 +8,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     const { slug } = await params;
     const q = new URL(req.url).searchParams;
     let e: Event | undefined = findEvent(slug);
-    // Right after adding an event (before the redeploy publishes it) the admin may render it from the URL.
-    if (!e && q.get("ten") && q.get("d") && (await isAdmin())) {
+    // Admin-only: render from the URL so new/edited events show before the redeploy publishes them.
+    if (q.get("ten") && q.get("d") && (await isAdmin())) {
+        const loc = q.get("lde") || q.get("len") || "";
         e = {
-            slug, date: q.get("d")!, location: q.get("l") ?? "",
+            slug, date: q.get("d")!,
+            location: { de: q.get("lde") || loc, en: q.get("len") || loc },
             title: { de: q.get("tde") || q.get("ten")!, en: q.get("ten")! },
             description: { de: "", en: "" },
         };
@@ -33,7 +35,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
                     <div style={{ display: "flex", fontSize: 110, fontWeight: 800, lineHeight: 1.05 }}>{e.title[lang]}</div>
                     <div style={{ display: "flex", fontSize: 52, marginTop: 50 }}>{formatDate(e, lang)}</div>
                     <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{formatTime(e, lang)}</div>
-                    <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{e.location}</div>
+                    <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{e.location[lang]}</div>
                 </div>
                 <div style={{ display: "flex", fontSize: 36, opacity: 0.85 }}>@best_karlsruhe</div>
             </div>

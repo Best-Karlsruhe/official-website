@@ -53,7 +53,7 @@ export function whatsappText(e: Event, l: Lang = "de"): string {
         e.description[l],
         "",
         `🗓 ${t.when}: ${formatDate(e, l)}, ${formatTime(e, l)}`,
-        `📍 ${t.where}: ${e.location}`,
+        `📍 ${t.where}: ${e.location[l]}`,
         e.signup ? `✅ ${t.signup}: ${e.signup}` : `🔗 ${t.bring}: ${SITE}/${l}/events`,
         "",
         t.all,
@@ -69,7 +69,7 @@ export function instagramCaption(e: Event, l: Lang = "de"): string {
         e.description[l],
         "",
         `🗓 ${formatDate(e, l)}, ${formatTime(e, l)}`,
-        `📍 ${e.location}`,
+        `📍 ${e.location[l]}`,
         e.signup ? `✅ ${t.signup}: Link in Bio` : "",
         "",
         t.all,
@@ -80,6 +80,6 @@ export function instagramCaption(e: Event, l: Lang = "de"): string {
 
 export function cardUrl(e: Pick<Event, "slug" | "title" | "date" | "location">, lang: Lang) {
     // t/d/l let the card render before the redeploy that publishes the event (admin only)
-    const q = new URLSearchParams({ lang, tde: e.title.de, ten: e.title.en, d: e.date, l: e.location });
+    const q = new URLSearchParams({ lang, tde: e.title.de, ten: e.title.en, d: e.date, lde: e.location.de, len: e.location.en });
     return `/api/card/${e.slug}?${q}`;
 }

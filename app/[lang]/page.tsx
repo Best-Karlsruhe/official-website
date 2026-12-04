@@ -63,7 +63,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             <h2 className="text-3xl font-bold">{d.joinTitle}</h2>
             <p className="mt-2">{d.joinText}</p>
           </div>
-          <Link href={`/${lang}/contact`} className="btn btn-lg">{d.contactUs}</Link>
+          <Link href={`/${lang}/events`} className="btn btn-lg">{d.joinCta}</Link>
         </div>
       </section>
     </div>

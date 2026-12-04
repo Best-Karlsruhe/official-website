@@ -33,10 +33,10 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <html lang={lang} className="bg-red-700">
-      <body className="bg-base-100">
+    <html lang={lang} className="bg-base-100">
+      <body className="bg-base-100 min-h-dvh flex flex-col">
         <NavBar lang={lang} />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer lang={lang} />
       </body>
     </html >

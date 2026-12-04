@@ -1,5 +1,19 @@
 [
   {
+    "slug": "2026-12-05-title-en",
+    "title": {
+      "de": "test event",
+      "en": "title en"
+    },
+    "date": "2026-12-05T15:44",
+    "location": "somewhere",
+    "description": {
+      "de": "something desc de",
+      "en": "something desc end"
+    },
+    "template": "default"
+  },
+  {
     "slug": "example-gamenight",
     "title": {
       "de": "Spieleabend (Beispiel)",

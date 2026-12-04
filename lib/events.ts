@@ -1,6 +1,5 @@
 import { events, type Event, type TemplateKey } from "@/data/events";
 import type { Lang } from "@/lib/i18n";
-import { SITE_URL as SITE } from "@/lib/links";
 
 export type { Lang };
 
@@ -39,12 +38,13 @@ const intro: Record<Lang, Record<TemplateKey, string>> = {
     },
 };
 
-const labels: Record<Lang, { when: string; where: string; signup: string; all: string; bring: string }> = {
-    de: { when: "Wann", where: "Wo", signup: "Anmeldung", all: "Alle Studierenden sind willkommen, bring gern Freunde mit!", bring: "Mehr Infos" },
-    en: { when: "When", where: "Where", signup: "Sign up", all: "All students are welcome, bring friends!", bring: "More info" },
+const labels: Record<Lang, { when: string; where: string; signup: string; all: string }> = {
+    de: { when: "Wann", where: "Wo", signup: "Anmeldung", all: "Alle Studierenden sind willkommen, bring gern Freunde mit!" },
+    en: { when: "When", where: "Where", signup: "Sign up", all: "All students are welcome, bring friends!" },
 };
 
-export function whatsappText(e: Event, l: Lang = "de"): string {
+// One language block of the WhatsApp message.
+function whatsappBlock(e: Event, l: Lang): string {
     const t = labels[l];
     return [
         intro[l][e.template ?? "default"],
@@ -54,13 +54,19 @@ export function whatsappText(e: Event, l: Lang = "de"): string {
         "",
         `🗓 ${t.when}: ${formatDate(e, l)}, ${formatTime(e, l)}`,
         `📍 ${t.where}: ${e.location[l]}`,
-        e.signup ? `✅ ${t.signup}: ${e.signup}` : `🔗 ${t.bring}: ${SITE}/${l}/events`,
+        ...(e.signup ? [`✅ ${t.signup}: ${e.signup}`] : []),
         "",
         t.all,
     ].join("\n");
 }
 
-export function instagramCaption(e: Event, l: Lang = "de"): string {
+// WhatsApp: German first, then English.
+export const whatsappText = (e: Event): string =>
+    [whatsappBlock(e, "de"), "――――――――", whatsappBlock(e, "en")].join("\n\n");
+
+// Instagram: English only.
+export function instagramCaption(e: Event): string {
+    const l: Lang = "en";
     const t = labels[l];
     return [
         intro[l][e.template ?? "default"],

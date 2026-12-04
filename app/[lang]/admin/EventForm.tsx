@@ -1,39 +1,32 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import CopyButton from "@/lib/CopyButton";
 import { cardUrl, instagramCaption, whatsappText } from "@/lib/events";
-import type { Lang } from "@/lib/i18n";
 import type { Event } from "@/data/events";
 import type { AddState } from "./actions";
 
 export function Announcements({ event: e, title }: { event: Event; title?: string }) {
-    const [lang, setLang] = useState<Lang>("de");
-    const wa = whatsappText(e, lang), ig = instagramCaption(e, lang);
+    const wa = whatsappText(e), ig = instagramCaption(e);
     return (
         <div className="card bg-base-200 p-6 mt-6">
             {title && <p className="font-bold text-success mb-1">{title}</p>}
             <p className="text-sm opacity-70 mb-4">The website updates in about a minute. Announcements, ready to copy:</p>
-            <div className="mb-4 flex gap-2">
-                {(["de", "en"] as Lang[]).map(l => (
-                    <button key={l} type="button" onClick={() => setLang(l)} className={`btn btn-sm ${lang === l ? "btn-primary" : ""}`}>{l.toUpperCase()}</button>
-                ))}
-            </div>
             <div className="grid gap-6 lg:grid-cols-3">
                 <div>
-                    <div className="flex items-center justify-between mb-2"><h3 className="font-bold">WhatsApp</h3><CopyButton text={wa} /></div>
+                    <div className="flex items-center justify-between mb-2"><h3 className="font-bold">WhatsApp (DE + EN)</h3><CopyButton text={wa} /></div>
                     <pre className="whitespace-pre-wrap text-sm bg-base-100 p-3 rounded-box">{wa}</pre>
                 </div>
                 <div>
-                    <div className="flex items-center justify-between mb-2"><h3 className="font-bold">Instagram caption</h3><CopyButton text={ig} /></div>
+                    <div className="flex items-center justify-between mb-2"><h3 className="font-bold">Instagram caption (EN)</h3><CopyButton text={ig} /></div>
                     <pre className="whitespace-pre-wrap text-sm bg-base-100 p-3 rounded-box">{ig}</pre>
                 </div>
                 <div>
                     <div className="flex items-center justify-between mb-2">
                         <h3 className="font-bold">Instagram image</h3>
-                        <a className="btn btn-primary btn-sm" href={cardUrl(e, lang)} download={`${e.slug}.png`}>Download</a>
+                        <a className="btn btn-primary btn-sm" href={cardUrl(e, "en")} download={`${e.slug}.png`}>Download</a>
                     </div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={cardUrl(e, lang)} alt={`Card for ${e.title[lang]}`} className="rounded-box w-full max-w-xs" />
+                    <img src={cardUrl(e, "en")} alt={`Card for ${e.title.en}`} className="rounded-box w-full max-w-xs" />
                 </div>
             </div>
         </div>

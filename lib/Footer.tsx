@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/links";
 import { getDict, type Lang } from "@/lib/i18n";
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -14,6 +15,8 @@ export default function Footer({ lang }: { lang: Lang }) {
                     <li><Link className="link link-hover" href={`/${lang}/best`}>{d.nav.about}</Link></li>
                     <li><Link className="link link-hover" href={`/${lang}/events`}>{d.nav.events}</Link></li>
                     <li><Link className="link link-hover" href={`/${lang}/contact`}>{d.nav.contact}</Link></li>
+                    <li><a className="link link-hover" href={INSTAGRAM_URL}>Instagram</a></li>
+                    {WHATSAPP_URL && <li><a className="link link-hover" href={WHATSAPP_URL}>WhatsApp</a></li>}
                 </ul>
             </div>
         </footer>

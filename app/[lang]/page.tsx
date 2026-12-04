@@ -25,6 +25,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       <section className="px-10 mt-24">
         <div className="max-w-[150ch] mx-auto">
+          <h2 className="text-4xl font-bold mb-10">{d.statsTitle}</h2>
+          <div className="grid grid-cols-3 gap-4 text-center mb-16">
+            {d.stats.map(st => (
+              <div key={st.label}>
+                <p className="text-5xl md:text-7xl font-bold text-primary">{st.value}</p>
+                <p className="mt-2 text-sm md:text-xl">{st.label}</p>
+              </div>
+            ))}
+          </div>
           <h2 className="text-4xl font-bold mb-10">{d.whatWeDo}</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {d.pillars.map(p => (

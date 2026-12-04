@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
                     <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{formatTime(e, lang)}</div>
                     <div style={{ display: "flex", fontSize: 52, marginTop: 10 }}>{e.location}</div>
                 </div>
-                <div style={{ display: "flex", fontSize: 36, opacity: 0.85 }}>@bestkarlsruhe</div>
+                <div style={{ display: "flex", fontSize: 36, opacity: 0.85 }}>@best_karlsruhe</div>
             </div>
         ),
         { width: 1080, height: 1350 },

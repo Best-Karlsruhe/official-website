@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import NavBar from "@/lib/NavBar";
 import Footer from "@/lib/Footer";
+import { SITE_URL } from "@/lib/links";
 import { getDict, isLang, locales } from "@/lib/i18n";
 
 export const viewport: Viewport = {
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLang(lang)) return {};
   return {
+    metadataBase: new URL(SITE_URL),
     title: "BEST Karlsruhe",
     description: getDict(lang).meta.description,
     alternates: { languages: { de: "/de", en: "/en" } },

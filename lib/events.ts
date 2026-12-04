@@ -1,5 +1,6 @@
 import { events, type Event, type TemplateKey } from "@/data/events";
 import type { Lang } from "@/lib/i18n";
+import { SITE_URL as SITE } from "@/lib/links";
 
 export type { Lang };
 
@@ -22,7 +23,6 @@ export const formatDate = (e: Event, l: Lang = "en") =>
 export const formatTime = (e: Event, l: Lang = "en") =>
     new Date(e.date).toLocaleTimeString(loc(l), { hour: "2-digit", minute: "2-digit" }) + (l === "de" ? " Uhr" : "");
 
-const SITE = "https://best-karlsruhe.de"; // TODO: set the real domain
 const HASHTAGS = "#BEST #BESTKarlsruhe #KIT #Karlsruhe #studentlife";
 
 // Edit the wording here. {placeholders} come from the event.

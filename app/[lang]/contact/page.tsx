@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/links";
+import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/lib/links";
 import { getDict, type Lang } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -19,9 +19,8 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
       <h2 className="text-3xl font-bold mt-10 mb-4">{d.social}</h2>
       <div className="flex gap-3 flex-wrap">
         <a className="btn btn-primary" href={INSTAGRAM_URL}>{d.instagram} @best_karlsruhe</a>
-        {/* TODO: add the WhatsApp community invite link (lib/links.ts) */}
-        {WHATSAPP_URL && <a className="btn" href={WHATSAPP_URL}>{d.whatsapp}</a>}
       </div>
+      <p className="mt-6 max-w-[70ch] opacity-80">{d.whatsappHint}</p>
     </main>
   );
 }

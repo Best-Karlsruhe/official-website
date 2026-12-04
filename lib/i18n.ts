@@ -25,7 +25,7 @@ const de = {
         ],
         photoGroup: "Gruppenfoto", photoEvent: "Eventfoto", photoTrip: "Ausflugsfoto",
         joinTitle: "Lust mitzumachen?",
-        joinText: "Im Frühjahr 2027 begrüßen wir neue Studierende und veranstalten unseren ersten lokalen Hackathon. Folge uns auf Instagram oder tritt der WhatsApp-Community bei.",
+        joinText: "Im Frühjahr 2027 begrüßen wir neue Studierende und veranstalten unseren ersten lokalen Hackathon. Folge uns auf Instagram oder schreib uns, um in die WhatsApp-Community zu kommen.",
         contactUs: "Kontakt aufnehmen",
     },
     about: {
@@ -38,7 +38,7 @@ const de = {
     },
     events: {
         title: "Events", upcoming: "Kommende Events", past: "Vergangene Events",
-        none: "Aktuell sind keine Events geplant. Folge uns auf Instagram oder tritt unserer WhatsApp-Community bei, um als Erste:r Bescheid zu wissen.",
+        none: "Aktuell sind keine Events geplant. Folge uns auf Instagram oder schreib uns, um in unsere WhatsApp-Community zu kommen und als Erste:r Bescheid zu wissen.",
         signup: "Anmelden",
         types: { default: "Event", social: "Social", workshop: "Workshop" },
         next: "Als Nächstes",
@@ -48,7 +48,8 @@ const de = {
         text: "Interesse mitzumachen, zu kooperieren oder einfach neugierig? Schreib uns.",
         email: "E-Mail",
         social: "Folge uns oder tritt der Community bei",
-        instagram: "Instagram", whatsapp: "WhatsApp-Community",
+        instagram: "Instagram",
+        whatsappHint: "Du willst in unsere WhatsApp-Community? Schreib uns eine E-Mail oder sprich uns bei einem Event an, dann bekommst du den Einladungslink.",
     },
     notFound: { title: "Seite nicht gefunden", back: "Zur Startseite" },
 };
@@ -75,7 +76,7 @@ const en: typeof de = {
         ],
         photoGroup: "Group photo", photoEvent: "Event photo", photoTrip: "Trip photo",
         joinTitle: "Want to join us?",
-        joinText: "In spring 2027 we welcome new students and host our first local hackathon. Follow us on Instagram or join the WhatsApp community.",
+        joinText: "In spring 2027 we welcome new students and host our first local hackathon. Follow us on Instagram or write to us to get into the WhatsApp community.",
         contactUs: "Contact us",
     },
     about: {
@@ -88,7 +89,7 @@ const en: typeof de = {
     },
     events: {
         title: "Events", upcoming: "Upcoming", past: "Past events",
-        none: "No events scheduled right now. Follow us on Instagram or join our WhatsApp community to hear first.",
+        none: "No events scheduled right now. Follow us on Instagram or write to us to join our WhatsApp community and hear first.",
         signup: "Sign up",
         types: { default: "Event", social: "Social", workshop: "Workshop" },
         next: "Up next",
@@ -98,7 +99,8 @@ const en: typeof de = {
         text: "Interested in joining, partnering with us or just curious? Write to us.",
         email: "Email",
         social: "Follow us or join the community",
-        instagram: "Instagram", whatsapp: "WhatsApp community",
+        instagram: "Instagram",
+        whatsappHint: "Want to join our WhatsApp community? Send us an email or talk to us at an event and we will give you the invite link.",
     },
     notFound: { title: "Page not found", back: "Back to home" },
 };

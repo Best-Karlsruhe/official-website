@@ -9,7 +9,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   return (
     <div>
       <section className="relative h-[100dvh] w-full">
-        <div className="absolute inset-0 bg-[linear-gradient(257deg,hsla(18,84%,90%,0.35)_-32.4%,rgba(255,165,129,0.35)_-3.42%,rgba(255,73,0,0.35)_23.87%,rgba(255,140,160,0.35)_50.46%,rgba(255,120,170,0.35)_79.15%,rgba(249,57,166,0.35)_103.64%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(257deg,hsla(170,50%,92%,0.5)_-32.4%,rgba(0,150,130,0.28)_23.87%,rgba(27,122,153,0.30)_62%,rgba(0,121,111,0.30)_103.64%)]" />
         <div className="relative px-10 w-full h-full flex flex-col items-center justify-center">
           <div className="flex flex-col gap-8 w-full max-w-[150ch]">
             <Image src="/best_ka_logo_transparent.webp" alt="BEST Karlsruhe logo" width={160} height={160} priority className="w-28 h-auto" />

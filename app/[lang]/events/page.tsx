@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return { title: `${getDict(lang).events.title} | BEST Karlsruhe` };
 }
 
-const GRADIENT = "bg-linear-to-br from-[#e8541c] via-[#f2506a] to-[#f93aa6]";
+const GRADIENT = "bg-linear-to-br from-[#006b5e] via-[#009682] to-[#1b7a99]";
 
 const ClockIcon = () => (
   <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -46,7 +46,7 @@ const de = {
     contact: {
         title: "Kontakt",
         text: "Interesse mitzumachen, zu kooperieren oder einfach neugierig? Schreib uns.",
-        email: "E-Mail", tba: "folgt",
+        email: "E-Mail",
         social: "Folge uns oder tritt der Community bei",
         instagram: "Instagram", whatsapp: "WhatsApp-Community",
     },
@@ -96,7 +96,7 @@ const en: typeof de = {
     contact: {
         title: "Contact",
         text: "Interested in joining, partnering with us or just curious? Write to us.",
-        email: "Email", tba: "to be added",
+        email: "Email",
         social: "Follow us or join the community",
         instagram: "Instagram", whatsapp: "WhatsApp community",
     },

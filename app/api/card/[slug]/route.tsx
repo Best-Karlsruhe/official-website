@@ -27,7 +27,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
                 style={{
                     width: "100%", height: "100%", display: "flex", flexDirection: "column",
                     justifyContent: "space-between", padding: 90, color: "white",
-                    background: "linear-gradient(160deg, #e8541c 0%, #f93aa6 100%)",
+                    background: "linear-gradient(160deg, #006b5e 0%, #009682 55%, #1b7a99 100%)",
                 }}
             >
                 <div style={{ display: "flex", fontSize: 44, fontWeight: 700, opacity: 0.9 }}>BEST Karlsruhe</div>

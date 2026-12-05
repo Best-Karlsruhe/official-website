@@ -1,5 +1,22 @@
 [
   {
+    "slug": "2026-12-19-test",
+    "title": {
+      "de": "test",
+      "en": "test"
+    },
+    "date": "2026-12-06T20:06",
+    "location": {
+      "de": "test",
+      "en": "test"
+    },
+    "description": {
+      "de": "testung",
+      "en": "testing"
+    },
+    "template": "default"
+  },
+  {
     "slug": "2026-12-10-let-s-visit-the-christmas-market",
     "title": {
       "de": "Gemeinsam auf den Weihnachtsmarkt! 🎄",
@@ -16,22 +33,5 @@
     },
     "template": "social",
     "mapUrl": "https://maps.app.goo.gl/TsY7G9iCBBUzMQ1v6"
-  },
-  {
-    "slug": "2026-12-19-test",
-    "title": {
-      "de": "test",
-      "en": "test"
-    },
-    "date": "2026-12-19T20:06",
-    "location": {
-      "de": "test",
-      "en": "test"
-    },
-    "description": {
-      "de": "testung",
-      "en": "testing"
-    },
-    "template": "default"
   }
 ]

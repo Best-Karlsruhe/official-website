@@ -41,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 .screens
 !.env.example
+photos-from-deck/

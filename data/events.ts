@@ -7,6 +7,7 @@ export type Event = {
     title: Bilingual;
     date: string;            // ISO local time, e.g. "2026-12-18T19:00"
     location: Bilingual;
+    mapUrl?: string;         // optional Google Maps link for the location
     description: Bilingual;  // 1-2 sentences, shown on the site
     template?: TemplateKey;  // announcement flavour, default "default"
     signup?: string;         // link, if registration is needed

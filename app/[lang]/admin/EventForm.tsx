@@ -55,6 +55,7 @@ export default function EventForm({
                 <label className="flex flex-col gap-1">Description (English)<textarea name="descEn" rows={3} defaultValue={initial?.description.en} className="textarea textarea-bordered w-full" /></label>
                 <label className="flex flex-col gap-1">Location (Deutsch)<input name="locationDe" defaultValue={initial?.location.de} className={field} /></label>
                 <label className="flex flex-col gap-1">Location (English)<input name="locationEn" defaultValue={initial?.location.en} className={field} /></label>
+                <label className="flex flex-col gap-1">Google Maps link (optional)<input type="url" name="mapUrl" placeholder="https://maps.app.goo.gl/…" defaultValue={initial?.mapUrl} className={field} /></label>
                 <label className="flex flex-col gap-1">Date and time<input type="datetime-local" name="date" required defaultValue={initial?.date} className={field} /></label>
                 <label className="flex flex-col gap-1">Type
                     <select name="template" className="select select-bordered w-full" defaultValue={initial?.template ?? "default"}>

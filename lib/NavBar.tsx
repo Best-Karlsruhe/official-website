@@ -1,6 +1,7 @@
 'use client'
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
@@ -64,7 +65,7 @@ export default function NavBar({ lang }: { lang: Lang }) {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" />
                                 </svg>
                             </button>
-                            <Link href={`/${lang}`} className="btn btn-ghost px-2 sm:px-4 text-lg sm:text-xl">OG BEST KA</Link>
+                            <Link href={`/${lang}`} className="btn btn-ghost px-2 sm:px-4 text-lg sm:text-xl"><Image src="/best_ka_logo_blue.webp" alt="BEST Karlsruhe" width={1379} height={515} className="h-7 sm:h-8 w-auto" priority /></Link>
                         </div>
                     </div>
 

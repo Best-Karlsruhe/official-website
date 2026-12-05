@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "slug": "2026-12-10-let-s-visit-the-christmas-market",
+    "title": {
+      "de": "Gemeinsam auf den Weihnachtsmarkt! 🎄",
+      "en": "Let's visit the Christmas Market! 🎄"
+    },
+    "date": "2026-12-10T17:30",
+    "location": {
+      "de": "Am Lammbrunnen, Karlsruhe",
+      "en": "At the Lammbrunnen, Karlsruhe"
+    },
+    "description": {
+      "de": "Lust auf Weihnachtsstimmung und nette Gesellschaft? Dann komm mit uns auf den Weihnachtsmarkt! Gemeinsam schlendern wir über den Markt, genießen einen Glühwein oder Punsch und verbringen einen gemütlichen Abend miteinander. Dabei gibt es die perfekte Gelegenheit, neue Leute kennenzulernen, interessante Gespräche zu führen und vielleicht sogar Inspiration für das ein oder andere Weihnachtsgeschenk zu sammeln.\r\n\r\nOb allein oder mit Freunden – alle sind herzlich willkommen! Wir freuen uns auf dich!",
+      "en": "In the mood for some Christmas spirit and good company? Join us for a lovely evening at the Christmas market! We'll explore the festive stalls together, enjoy some mulled wine or punch, and spend a relaxed evening chatting and getting to know each other. It's a great opportunity to meet new people, make friends, share some laughs, and maybe even find inspiration for Christmas gifts.\r\n\r\nWhether you're coming alone or bringing friends, everyone is welcome! We look forward to seeing you!"
+    },
+    "template": "social",
+    "mapUrl": "https://maps.app.goo.gl/TsY7G9iCBBUzMQ1v6"
+  }
+]

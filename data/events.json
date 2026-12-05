@@ -16,5 +16,22 @@
     },
     "template": "social",
     "mapUrl": "https://maps.app.goo.gl/TsY7G9iCBBUzMQ1v6"
+  },
+  {
+    "slug": "2026-12-19-test",
+    "title": {
+      "de": "test",
+      "en": "test"
+    },
+    "date": "2026-12-19T20:06",
+    "location": {
+      "de": "test",
+      "en": "test"
+    },
+    "description": {
+      "de": "testung",
+      "en": "testing"
+    },
+    "template": "default"
   }
 ]

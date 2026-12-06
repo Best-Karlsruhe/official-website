@@ -12,7 +12,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="relative px-5 sm:px-10 w-full h-full flex flex-col items-center justify-center">
           <div className="flex flex-col gap-8 w-full max-w-[150ch]">
             <h1>
-              <Image src="/best_ka_logo_blue.webp" alt="BEST Karlsruhe" width={1379} height={515} priority className="w-72 sm:w-96 lg:w-[34rem] 2xl:w-[40rem] h-auto" />
+              <Image src="/best_ka_logo.svg" alt="BEST Karlsruhe" width={372} height={192} unoptimized priority className="w-60 sm:w-80 lg:w-[26rem] 2xl:w-[32rem] h-auto" />
             </h1>
             <p className="2xl:text-4xl text-2xl max-w-[40ch]">{d.tagline}</p>
             <div className="flex gap-3 flex-wrap">
@@ -51,7 +51,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="px-5 sm:px-10 mt-16 sm:mt-24">
         <div className="max-w-[150ch] mx-auto rounded-box bg-primary text-primary-content p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <Image src="/best_ka_logo_white.webp" alt="" width={1379} height={515} className="w-28 h-auto mb-4 opacity-90" />
+            <Image src="/best_ka_logo_white.svg" alt="" width={372} height={192} unoptimized className="w-24 h-auto mb-4" />
             <h2 className="text-3xl font-bold">{d.joinTitle}</h2>
             <p className="mt-2">{d.joinText}</p>
           </div>

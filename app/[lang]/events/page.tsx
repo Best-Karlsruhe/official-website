@@ -47,7 +47,7 @@ function Card({ e, lang, featured = false, isPast = false }: { e: Event; lang: L
         {e.image ? (
           <Photo src={e.image} alt={e.title[lang]} className="rounded-none" />
         ) : (
-          <div className={`h-full w-full ${GRADIENT} flex items-end justify-end p-5`}><Image src="/best_ka_logo_white.webp" alt="" width={1379} height={515} className="w-28 sm:w-36 h-auto opacity-90" /></div>
+          <div className={`h-full w-full ${GRADIENT} flex items-end justify-end p-5`}><Image src="/best_ka_logo_white.svg" alt="" width={372} height={192} unoptimized className="w-24 sm:w-32 h-auto" /></div>
         )}
         <div className="absolute left-4 top-4"><DateBadge e={e} lang={lang} /></div>
         <span className="badge badge-neutral absolute right-4 top-4 font-semibold">{d.types[e.template ?? "default"]}</span>

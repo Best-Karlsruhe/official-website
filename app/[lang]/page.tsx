@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import Photo from "@/lib/Photo";
 import { getDict, type Lang } from "@/lib/i18n";
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -45,6 +46,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="px-5 sm:px-10 mt-16 sm:mt-24">
+        <div className="max-w-[150ch] mx-auto grid gap-4 grid-cols-2 md:grid-cols-4 auto-rows-[12rem]">
+          <Photo alt={d.photoGroup} label={d.photoGroup} className="col-span-2 row-span-2" />
+          <Photo alt={d.photoEvent} label={d.photoEvent} />
+          <Photo alt={d.photoEvent} label={d.photoEvent} />
+          <Photo alt={d.photoTrip} label={d.photoTrip} className="col-span-2" />
         </div>
       </section>
 

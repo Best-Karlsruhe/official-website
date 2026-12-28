@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import CopyButton from "@/lib/CopyButton";
 import { cardUrl, instagramCaption, whatsappText } from "@/lib/events";
 import type { Event } from "@/data/events";
+import { combineDateTime, parseTime } from "@/lib/time24";
 import type { AddState } from "./actions";
 
 export function Announcements({ event: e, title }: { event: Event; title?: string }) {
@@ -44,9 +45,15 @@ export default function EventForm({
 }) {
     const [state, formAction, pending] = useActionState<AddState, FormData>(action, {});
     const field = "input input-bordered w-full";
+    const submit = (fd: FormData) => {
+        fd.set("date", combineDateTime(String(fd.get("day")), String(fd.get("time"))));
+        formAction(fd);
+    };
+    const checkTime = (el: HTMLInputElement) =>
+        el.setCustomValidity(!el.value || parseTime(el.value) ? "" : "Enter a time from 00:00 to 23:59, e.g. 18:30.");
     return (
         <div>
-            <form action={formAction} className="grid gap-4 sm:grid-cols-2 max-w-4xl">
+            <form action={submit} className="grid gap-4 sm:grid-cols-2 max-w-4xl">
                 <input type="hidden" name="lang" value={lang} />
                 {initial && <input type="hidden" name="slug" value={initial.slug} />}
                 <label className="flex flex-col gap-1">Title (Deutsch)<input name="titleDe" defaultValue={initial?.title.de} className={field} /></label>
@@ -56,7 +63,17 @@ export default function EventForm({
                 <label className="flex flex-col gap-1">Location (Deutsch)<input name="locationDe" defaultValue={initial?.location.de} className={field} /></label>
                 <label className="flex flex-col gap-1">Location (English)<input name="locationEn" defaultValue={initial?.location.en} className={field} /></label>
                 <label className="flex flex-col gap-1">Google Maps link (optional)<input type="url" name="mapUrl" placeholder="https://maps.app.goo.gl/…" defaultValue={initial?.mapUrl} className={field} /></label>
-                <label className="flex flex-col gap-1">Date and time<input type="datetime-local" name="date" required defaultValue={initial?.date} className={field} /></label>
+                <div className="flex gap-4">
+                    <label className="flex flex-col gap-1 flex-1">Date<input type="date" name="day" required defaultValue={initial?.date.slice(0, 10)} className={field} /></label>
+                    <label className="flex flex-col gap-1 w-28">Time (24h)
+                        <input
+                            name="time" required inputMode="numeric" autoComplete="off" placeholder="18:30" maxLength={5}
+                            defaultValue={initial?.date.slice(11, 16)} className={field}
+                            onChange={e => checkTime(e.currentTarget)}
+                            onBlur={e => { e.currentTarget.value = parseTime(e.currentTarget.value) ?? e.currentTarget.value; }}
+                        />
+                    </label>
+                </div>
                 <label className="flex flex-col gap-1">Type
                     <select name="template" className="select select-bordered w-full" defaultValue={initial?.template ?? "default"}>
                         <option value="default">Event</option><option value="social">Social</option><option value="workshop">Workshop</option>
